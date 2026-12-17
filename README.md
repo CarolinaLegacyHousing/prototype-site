@@ -4,20 +4,28 @@ Homepage design concepts for legacyhousing.com, all in one place.
 
 **Live site:** https://carolinalegacyhousing.github.io/prototype-site/
 
-Open the site to see the overview. Each tab shows one example live, and you can preview it at desktop, tablet or phone width.
+Open the site to see the overview. Each tab shows one example live, and you can preview it at desktop, tablet or phone width. The arrows at the top step through the examples one at a time, which is handy in a meeting. The "At a glance" table at the bottom of the overview compares what each concept leads with.
 
-| # | Example | File |
-|---|---------|------|
-| 1 | Legacy Blue | `examples/example-1.html` |
-| 2 | Taller. Wider. Better. | `examples/example-2.html` |
-| 3 | At home on your land. | `examples/example-3.html` |
-| 4 | The Plan Book | `examples/example-4.html` |
+| # | Example | Leads with | File |
+|---|---------|------------|------|
+| 1 | Legacy Blue | A dusk photo and the brand kit | `examples/example-1.html` |
+| 2 | Taller. Wider. Better. | The tagline over a dusk photo | `examples/example-2.html` |
+| 3 | At home on your land. | Full-screen photography | `examples/example-3.html` |
+| 4 | The Plan Book | Floor plans | `examples/example-4.html` |
+| 5 | Drawn to scale | The tagline, proven with measurements | `examples/example-5.html` |
+| 6 | It starts on steel. | How a Legacy home is built | `examples/example-6.html` |
+| 7 | Which one is yours? | What the buyer needs | `examples/example-7.html` |
+| 8 | Come on in. | Legacy's four kinds of customers | `examples/example-8.html` |
 
 Direct links to each example:
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-1.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-2.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-3.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-4.html
+- https://carolinalegacyhousing.github.io/prototype-site/examples/example-5.html
+- https://carolinalegacyhousing.github.io/prototype-site/examples/example-6.html
+- https://carolinalegacyhousing.github.io/prototype-site/examples/example-7.html
+- https://carolinalegacyhousing.github.io/prototype-site/examples/example-8.html
 
 ## What's in the repo
 
@@ -28,11 +36,13 @@ README.md           This file
 .nojekyll           Tells GitHub Pages to publish the files exactly as they are
 ```
 
-Every example is a single HTML file, and all of its photos, floorplans and logos are built into the file. There are no image folders to keep in sync. Every page has a "noindex" tag, so search engines won't list these concepts next to the real legacyhousing.com.
+Every example is a single HTML file, and all of its photos, floorplans, fonts and logos are built into the file. There are no image folders to keep in sync. Every page has a "noindex" tag, so search engines won't list these concepts next to the real legacyhousing.com.
+
+The site only works when the `examples` folder sits at the top level of the repository, next to `index.html`. If a tab is empty on the live site, check that the folder is there.
 
 ## Publish on GitHub Pages (one time)
 
-1. Upload `index.html`, `README.md`, `.nojekyll` and the `examples` folder to the top level of this repository, on the `main` branch.
+1. Upload `index.html`, `README.md`, `.nojekyll` and the `examples` folder to the top level of this repository, on the `main` branch. Drag the `examples` folder itself onto the upload page so GitHub keeps the folder.
 2. In the repository, open **Settings > Pages**.
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick **main** and **/ (root)**, and click **Save**.
 4. After a minute or two, the site goes live at the address at the top of this file.
@@ -41,18 +51,21 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
 
 ## Add a new example
 
-1. Save the file as `examples/example-5.html` (then 6, 7, and so on).
+1. Save the file as `examples/example-9.html` (then 10, 11, and so on).
 2. In `index.html`, find the `EXAMPLES` list near the bottom and add one line for it:
 
    ```js
-   {id:'example-5', name:'Your concept name', file:'examples/example-5.html', shot:null, date:'Dec 15, 2026',
+   {id:'example-9', name:'Your concept name', file:'examples/example-9.html', shot:null, date:'Dec 18, 2026',
     desc:'One or two sentences about the concept.', tags:['Tag one','Tag two']},
    ```
 
 3. A new tab and an overview card appear on their own. `shot` can hold a screenshot as a data URI. If it's `null`, the card has no picture.
-4. Upload both files. The live site updates within a minute or two.
+4. To include it in the "At a glance" table, add a line for it to the `GLANCE` list just below `EXAMPLES`.
+5. Upload both files. The live site updates within a minute or two.
 
 ## Notes
 
 - These are concepts for review, not the live website. Forms don't send anything, and payment estimators are examples, not loan offers.
 - Sizes, beds and baths that come from model numbers still need confirming before anything goes to customers.
+- Examples 5 and 7 use the floor plan list read from the public catalog on December 17, 2026. Replace it with the approved lineup before launch.
+- The construction details in Example 6 come from the features copy used in the other concepts. Confirm them with the plants before launch.
