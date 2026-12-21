@@ -16,6 +16,7 @@ Open the site to see the overview. Each tab shows one example live, and you can 
 | 6 | It starts on steel. | How a Legacy home is built | `examples/example-6.html` |
 | 7 | Which one is yours? | What the buyer needs | `examples/example-7.html` |
 | 8 | Come on in. | Legacy's four kinds of customers | `examples/example-8.html` |
+| 9 | Home in every season | The time of year | `examples/example-9.html` |
 
 Direct links to each example:
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-1.html
@@ -26,6 +27,7 @@ Direct links to each example:
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-6.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-7.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-8.html
+- https://carolinalegacyhousing.github.io/prototype-site/examples/example-9.html
 
 ## What's in the repo
 
@@ -51,11 +53,11 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
 
 ## Add a new example
 
-1. Save the file as `examples/example-9.html` (then 10, 11, and so on).
+1. Save the file as `examples/example-10.html` (then 11, 12, and so on).
 2. In `index.html`, find the `EXAMPLES` list near the bottom and add one line for it:
 
    ```js
-   {id:'example-9', name:'Your concept name', file:'examples/example-9.html', shot:null, date:'Dec 18, 2026',
+   {id:'example-10', name:'Your concept name', file:'examples/example-10.html', shot:null, date:'Dec 21, 2026',
     desc:'One or two sentences about the concept.', tags:['Tag one','Tag two']},
    ```
 
@@ -69,3 +71,6 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
 - Sizes, beds and baths that come from model numbers still need confirming before anything goes to customers.
 - Examples 5 and 7 use the floor plan list read from the public catalog on December 17, 2026. Replace it with the approved lineup before launch.
 - The construction details in Example 6 come from the features copy used in the other concepts. Confirm them with the plants before launch.
+- Example 9 picks its season from today's month: winter is December to February, spring March to May, summer June to August and fall September to November. The note at the top and the "Preview a season" bar at the bottom are only for reviewing, and the live site would not have them. The bar's Hide button tucks it into one small button on phone and desktop.
+- Example 9 has a link for each season. Add `#spring`, `#summer`, `#fall` or `#winter` to its direct link, for example `examples/example-9.html#fall`.
+- Example 9's two fall photos (S-12x40-11RB and H-3272-43A) are existing photos recolored to fall foliage as stand-ins. Replace them with real fall photos before launch. Its feature lines come from the same features copy as the other concepts.
