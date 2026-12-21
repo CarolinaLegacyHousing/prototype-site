@@ -71,6 +71,7 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
 - Sizes, beds and baths that come from model numbers still need confirming before anything goes to customers.
 - Examples 5 and 7 use the floor plan list read from the public catalog on December 17, 2026. Replace it with the approved lineup before launch.
 - The construction details in Example 6 come from the features copy used in the other concepts. Confirm them with the plants before launch.
+- Example 6's headline is the Taller, Wider, Better mantra. "Wider" is set in Archivo Expanded so it is the widest word, and "Better" is in Yellowtail, an open-source script picked as the closest match to the Legacy logo. If the brand team has the logo's own typeface, swap it in.
 - Example 9 picks its season from today's month: winter is December to February, spring March to May, summer June to August and fall September to November. The note at the top and the "Preview a season" bar at the bottom are only for reviewing, and the live site would not have them. The bar's Hide button tucks it into one small button on phone and desktop.
 - Example 9 has a link for each season. Add `#spring`, `#summer`, `#fall` or `#winter` to its direct link, for example `examples/example-9.html#fall`.
 - Example 9's two fall photos (S-12x40-11RB and H-3272-43A) are existing photos recolored to fall foliage as stand-ins. Replace them with real fall photos before launch. Its feature lines come from the same features copy as the other concepts.
