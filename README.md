@@ -16,8 +16,9 @@ Open the site to see the overview. Each tab shows one example live, and you can 
 | 6 | It starts on steel. | How a Legacy home is built | `examples/example-6.html` |
 | 7 | Home in every season | The time of year | `examples/example-9.html` |
 | 8 | The whole site | Every page of the site, not only the homepage | `examples/example-10.html` |
+| 9 | This is Legacy. | The tagline and the catalog form on one screen | `examples/example-11.html` |
 
-The number is the example's place on the site. File names keep their original numbers, so links sent earlier still work. That is why Examples 7 and 8 live in `example-9.html` and `example-10.html`.
+The number is the example's place on the site. File names keep their original numbers, so links sent earlier still work. That is why Examples 7, 8 and 9 live in `example-9.html`, `example-10.html` and `example-11.html`.
 
 Direct links to each example:
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-1.html
@@ -28,6 +29,7 @@ Direct links to each example:
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-6.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-9.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-10.html
+- https://carolinalegacyhousing.github.io/prototype-site/examples/example-11.html
 
 ## What's in the repo
 
@@ -54,11 +56,11 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
 
 ## Add a new example
 
-1. Save the file as `examples/example-11.html` (then 12, 13, and so on). File numbers only count up and are never reused, so an old link never opens a different prototype.
+1. Save the file as `examples/example-12.html` (then 13, 14, and so on). File numbers only count up and are never reused, so an old link never opens a different prototype.
 2. In `index.html`, find the `EXAMPLES` list near the bottom and add one line for it:
 
    ```js
-   {id:'example-11', name:'Your concept name', file:'examples/example-11.html', shot:null, date:'Dec 23, 2026',
+   {id:'example-12', name:'Your concept name', file:'examples/example-12.html', shot:null, date:'Dec 23, 2026',
     desc:'One or two sentences about the concept.', tags:['Tag one','Tag two']},
    ```
 
@@ -97,3 +99,8 @@ They still open by direct link:
 - Example 8's yellow bar and its Presenter notes panel are only for reviewing, and the live site would not have them. The notes list what changed from the live site, and "Show me" jumps to each change.
 - Example 8 has a link for each page. Add `#/homes`, `#/features`, `#/financing`, `#/dealers`, `#/business`, `#/about`, `#/support`, `#/blog` or `#/contact` to its direct link, for example `examples/example-10.html#/homes`.
 - In Example 8, dashed boxes mark photos and files that still need to be added, and the payment estimator opens with sample numbers, not Legacy prices or rates.
+- Example 9 (This is Legacy.) is a hybrid of Example 2 and Example 8, built to load fast. It keeps Example 2's look and tagline headline and Example 8's working pages, and puts the free catalog form on the first screen. Its file is 392 KB, against 3.2 MB for Example 2 and 1.8 MB for Example 8.
+- Example 9 uses the same 107 floorplans and 89 dealers as Example 8, read from the public Trove catalog and dealer locator on December 23, 2026. Replace them with the approved lists before launch.
+- Example 9's headline is a drawing, not live text, which keeps the file small. The script "Better." matches Examples 2, 5 and 6.
+- Example 9 has a link for each page. Add `#/homes`, `#/features`, `#/dealers`, `#/support` or `#/contact` to its direct link, for example `examples/example-11.html#/homes`. `#/home/financing` and `#/home/catalog` jump to those parts of its homepage.
+- In Example 9 the payment estimator opens with sample numbers, not Legacy prices or rates, and the catalog form doesn't send anything.
