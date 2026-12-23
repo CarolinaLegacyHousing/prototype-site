@@ -17,6 +17,7 @@ Open the site to see the overview. Each tab shows one example live, and you can 
 | 7 | Which one is yours? | What the buyer needs | `examples/example-7.html` |
 | 8 | Come on in. | Legacy's four kinds of customers | `examples/example-8.html` |
 | 9 | Home in every season | The time of year | `examples/example-9.html` |
+| 10 | The whole site | Every page of the site, not only the homepage | `examples/example-10.html` |
 
 Direct links to each example:
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-1.html
@@ -28,6 +29,7 @@ Direct links to each example:
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-7.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-8.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-9.html
+- https://carolinalegacyhousing.github.io/prototype-site/examples/example-10.html
 
 ## What's in the repo
 
@@ -53,11 +55,11 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
 
 ## Add a new example
 
-1. Save the file as `examples/example-10.html` (then 11, 12, and so on).
+1. Save the file as `examples/example-11.html` (then 12, 13, and so on).
 2. In `index.html`, find the `EXAMPLES` list near the bottom and add one line for it:
 
    ```js
-   {id:'example-10', name:'Your concept name', file:'examples/example-10.html', shot:null, date:'Dec 21, 2026',
+   {id:'example-11', name:'Your concept name', file:'examples/example-11.html', shot:null, date:'Dec 23, 2026',
     desc:'One or two sentences about the concept.', tags:['Tag one','Tag two']},
    ```
 
@@ -76,3 +78,8 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
 - Example 9 picks its season from today's month: winter is December to February, spring March to May, summer June to August and fall September to November. The note at the top and the "Preview a season" bar at the bottom are only for reviewing, and the live site would not have them. The bar's Hide button tucks it into one small button on phone and desktop.
 - Example 9 has a link for each season. Add `#spring`, `#summer`, `#fall` or `#winter` to its direct link, for example `examples/example-9.html#fall`.
 - Example 9's two fall photos (S-12x40-11RB and H-3272-43A) are existing photos recolored to fall foliage as stand-ins. Replace them with real fall photos before launch. Its feature lines come from the same features copy as the other concepts.
+- Example 10 is a prototype of the whole website, not only the homepage. It has ten pages in one file: Home, Floorplans (with a page for each floorplan), Features, Financing, Find a dealer, For business, About, Support, Blog and Contact. It was built from the site diagnosis of December 22, 2026.
+- Example 10's 107 floorplans and 89 dealers were read from the public Trove catalog and dealer locator on December 23, 2026. Replace them with the approved lists before launch.
+- Example 10's yellow bar and its Presenter notes panel are only for reviewing, and the live site would not have them. The notes list what changed from the live site, and "Show me" jumps to each change.
+- Example 10 has a link for each page. Add `#/homes`, `#/features`, `#/financing`, `#/dealers`, `#/business`, `#/about`, `#/support`, `#/blog` or `#/contact` to its direct link, for example `examples/example-10.html#/homes`.
+- In Example 10, dashed boxes mark photos and files that still need to be added, and the payment estimator opens with sample numbers, not Legacy prices or rates.
