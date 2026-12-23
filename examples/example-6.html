@@ -84,6 +84,8 @@ h2{font:800 clamp(2.5rem,5.6vw,4.5rem)/.95 var(--display);letter-spacing:.005em;
 .m-tall{font:900 1em/.8 var(--display);letter-spacing:-.005em}
 .m-wide{font:900 .7em/.9 "Archivo",var(--display);font-stretch:125%;letter-spacing:-.015em}
 .m-better{font:400 1em/.9 "Yellowtail","Segoe Script",cursive;color:var(--blue)}
+/* The period sits tucked in beside the r instead of out past its flag. */
+.hero h1 .m-better .better-dot{display:inline;margin-left:-.32em}
 .hero-row{margin-top:clamp(1.25rem,2.5vw,2rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.25rem 3rem;align-items:end}
 .hero p{font-size:1.1875rem;line-height:1.5;color:var(--mid);max-width:36rem}
 .hero p b{color:var(--ink);font-weight:700}
@@ -207,7 +209,7 @@ h2{font:800 clamp(2.5rem,5.6vw,4.5rem)/.95 var(--display);letter-spacing:.005em;
 <main>
 <section class="hero">
   <div class="wrap">
-    <h1><span class="m-tall">Taller.</span> <span class="m-wide">Wider.</span><span class="brk" aria-hidden="true"></span> <span class="m-better">Better.</span></h1>
+    <h1><span class="m-tall">Taller.</span> <span class="m-wide">Wider.</span><span class="brk" aria-hidden="true"></span> <span class="m-better">Better<span class="better-dot">.</span></span></h1>
     <div class="hero-row">
       <p><b>Every Legacy home starts on steel.</b> We build each one indoors, on our own assembly lines in Texas and Georgia. Scroll down to follow one home from the bare frame to the final inspection.</p>
       <div class="hero-cta">
