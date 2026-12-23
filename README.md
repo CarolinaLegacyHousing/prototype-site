@@ -14,10 +14,10 @@ Open the site to see the overview. Each tab shows one example live, and you can 
 | 4 | The Plan Book | Floor plans | `examples/example-4.html` |
 | 5 | Drawn to scale | The tagline, proven with measurements | `examples/example-5.html` |
 | 6 | It starts on steel. | How a Legacy home is built | `examples/example-6.html` |
-| 7 | Which one is yours? | What the buyer needs | `examples/example-7.html` |
-| 8 | Come on in. | Legacy's four kinds of customers | `examples/example-8.html` |
-| 9 | Home in every season | The time of year | `examples/example-9.html` |
-| 10 | The whole site | Every page of the site, not only the homepage | `examples/example-10.html` |
+| 7 | Home in every season | The time of year | `examples/example-9.html` |
+| 8 | The whole site | Every page of the site, not only the homepage | `examples/example-10.html` |
+
+The number is the example's place on the site. File names keep their original numbers, so links sent earlier still work. That is why Examples 7 and 8 live in `example-9.html` and `example-10.html`.
 
 Direct links to each example:
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-1.html
@@ -26,8 +26,6 @@ Direct links to each example:
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-4.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-5.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-6.html
-- https://carolinalegacyhousing.github.io/prototype-site/examples/example-7.html
-- https://carolinalegacyhousing.github.io/prototype-site/examples/example-8.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-9.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-10.html
 
@@ -36,6 +34,7 @@ Direct links to each example:
 ```
 index.html          Overview page with one tab per example
 examples/           One HTML file per example
+archive/            Retired prototypes, kept for the record and not shown on the site
 README.md           This file
 .nojekyll           Tells GitHub Pages to publish the files exactly as they are
 ```
@@ -55,7 +54,7 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
 
 ## Add a new example
 
-1. Save the file as `examples/example-11.html` (then 12, 13, and so on).
+1. Save the file as `examples/example-11.html` (then 12, 13, and so on). File numbers only count up and are never reused, so an old link never opens a different prototype.
 2. In `index.html`, find the `EXAMPLES` list near the bottom and add one line for it:
 
    ```js
@@ -67,19 +66,34 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
 4. To include it in the "At a glance" table, add a line for it to the `GLANCE` list just below `EXAMPLES`.
 5. Upload both files. The live site updates within a minute or two.
 
+## Retired prototypes
+
+Two concepts were taken off the live overview on December 23, 2026. Their files are kept in `archive/` for the record.
+
+| Was | Name | File |
+|-----|------|------|
+| Example 7 | Which one is yours? | `archive/example-7.html` |
+| Example 8 | Come on in. | `archive/example-8.html` |
+
+They still open by direct link:
+- https://carolinalegacyhousing.github.io/prototype-site/archive/example-7.html
+- https://carolinalegacyhousing.github.io/prototype-site/archive/example-8.html
+
+`archive/README.md` explains how to bring one back.
+
 ## Notes
 
 - These are concepts for review, not the live website. Forms don't send anything, and payment estimators are examples, not loan offers.
 - Sizes, beds and baths that come from model numbers still need confirming before anything goes to customers.
-- Examples 5 and 7 use the floor plan list read from the public catalog on December 17, 2026. Replace it with the approved lineup before launch.
+- Example 5 uses the floor plan list read from the public catalog on December 17, 2026. Replace it with the approved lineup before launch.
 - The construction details in Example 6 come from the features copy used in the other concepts. Confirm them with the plants before launch.
 - Example 6's headline is the Taller, Wider, Better mantra. "Wider" is set in Archivo Expanded so it is the widest word, and "Better" is in Yellowtail, an open-source script picked as the closest match to the Legacy logo. If the brand team has the logo's own typeface, swap it in.
 - Examples 2 and 5 use the same Yellowtail script for "Better." in their headlines, in white, so all three mantra headlines match.
-- Example 9 picks its season from today's month: winter is December to February, spring March to May, summer June to August and fall September to November. The note at the top and the "Preview a season" bar at the bottom are only for reviewing, and the live site would not have them. The bar's Hide button tucks it into one small button on phone and desktop.
-- Example 9 has a link for each season. Add `#spring`, `#summer`, `#fall` or `#winter` to its direct link, for example `examples/example-9.html#fall`.
-- Example 9's two fall photos (S-12x40-11RB and H-3272-43A) are existing photos recolored to fall foliage as stand-ins. Replace them with real fall photos before launch. Its feature lines come from the same features copy as the other concepts.
-- Example 10 is a prototype of the whole website, not only the homepage. It has ten pages in one file: Home, Floorplans (with a page for each floorplan), Features, Financing, Find a dealer, For business, About, Support, Blog and Contact. It was built from the site diagnosis of December 22, 2026.
-- Example 10's 107 floorplans and 89 dealers were read from the public Trove catalog and dealer locator on December 23, 2026. Replace them with the approved lists before launch.
-- Example 10's yellow bar and its Presenter notes panel are only for reviewing, and the live site would not have them. The notes list what changed from the live site, and "Show me" jumps to each change.
-- Example 10 has a link for each page. Add `#/homes`, `#/features`, `#/financing`, `#/dealers`, `#/business`, `#/about`, `#/support`, `#/blog` or `#/contact` to its direct link, for example `examples/example-10.html#/homes`.
-- In Example 10, dashed boxes mark photos and files that still need to be added, and the payment estimator opens with sample numbers, not Legacy prices or rates.
+- Example 7 (Home in every season) picks its season from today's month: winter is December to February, spring March to May, summer June to August and fall September to November. The note at the top and the "Preview a season" bar at the bottom are only for reviewing, and the live site would not have them. The bar's Hide button tucks it into one small button on phone and desktop.
+- Example 7 has a link for each season. Add `#spring`, `#summer`, `#fall` or `#winter` to its direct link, for example `examples/example-9.html#fall`.
+- Example 7's two fall photos (S-12x40-11RB and H-3272-43A) are existing photos recolored to fall foliage as stand-ins. Replace them with real fall photos before launch. Its feature lines come from the same features copy as the other concepts.
+- Example 8 (The whole site) is a prototype of the whole website, not only the homepage. It has ten pages in one file: Home, Floorplans (with a page for each floorplan), Features, Financing, Find a dealer, For business, About, Support, Blog and Contact. It was built from the site diagnosis of December 22, 2026.
+- Example 8's 107 floorplans and 89 dealers were read from the public Trove catalog and dealer locator on December 23, 2026. Replace them with the approved lists before launch.
+- Example 8's yellow bar and its Presenter notes panel are only for reviewing, and the live site would not have them. The notes list what changed from the live site, and "Show me" jumps to each change.
+- Example 8 has a link for each page. Add `#/homes`, `#/features`, `#/financing`, `#/dealers`, `#/business`, `#/about`, `#/support`, `#/blog` or `#/contact` to its direct link, for example `examples/example-10.html#/homes`.
+- In Example 8, dashed boxes mark photos and files that still need to be added, and the payment estimator opens with sample numbers, not Legacy prices or rates.
