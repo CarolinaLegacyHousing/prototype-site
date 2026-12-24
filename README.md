@@ -36,18 +36,45 @@ Direct links to each example:
 ```
 index.html          Overview page with one tab per example
 examples/           One HTML file per example
+assets/             Photos, logos and fallback fonts shared by the pages
 archive/            Retired prototypes, kept for the record and not shown on the site
 README.md           This file
 .nojekyll           Tells GitHub Pages to publish the files exactly as they are
 ```
 
-Every example is a single HTML file, and all of its photos, floorplans, fonts and logos are built into the file. There are no image folders to keep in sync. Every page has a "noindex" tag, so search engines won't list these concepts next to the real legacyhousing.com.
+Every example is one HTML file. Since the speed pass on December 23, 2026 its photos and floorplans live in the shared `assets/` folder and not inside the file, so the first screen opens fast and the rest loads as you scroll. Display fonts are still built into each file. Every page has a "noindex" tag, so search engines won't list these concepts next to the real legacyhousing.com.
 
-The site only works when the `examples` folder sits at the top level of the repository, next to `index.html`. If a tab is empty on the live site, check that the folder is there.
+The site only works when the `examples` and `assets` folders sit at the top level of the repository, next to `index.html`. If a tab is empty on the live site, check that `examples` is there. If photos are missing, check that `assets` is there.
+
+## Speed
+
+On December 23, 2026 every page was slimmed down. Photos moved out of the pages into `assets/`, pictures below the first screen load only when you scroll to them, the first-screen photo is fetched first, and Google Fonts was replaced by two small local files.
+
+Measured on a simulated phone on a 4G connection (1.6 Mbps). "Ready" means the first screen is fully drawn and the page responds to taps. "First download" is what the phone has to fetch before that:
+
+| Page | First screen ready, before | After | First download, before | After |
+|------|----------------------------|-------|------------------------|-------|
+| Overview | 2.9 s | 1.0 s | 0.7 MB | 143 KB |
+| Example 1, Legacy Blue | 11.2 s | 1.3 s | 2.1 MB | 212 KB |
+| Example 2, Taller. Wider. Better. | 12.5 s | 1.6 s | 2.4 MB | 374 KB |
+| Example 3, At home on your land. | 19.3 s | 1.7 s | 3.6 MB | 276 KB |
+| Example 4, The Plan Book | 20.6 s | 0.8 s | 3.8 MB | 161 KB |
+| Example 5, Drawn to scale | 1.1 s | 1.0 s | 0.2 MB | 230 KB |
+| Example 6, It starts on steel. | 1.9 s | 0.8 s | 0.5 MB | 211 KB |
+| Example 7, Home in every season | 6.0 s | 1.4 s | 1.2 MB | 202 KB |
+| Example 8, The whole site | 7.0 s | 0.9 s | 1.2 MB | 166 KB |
+| Example 9, This is Legacy. | 1.6 s | 0.7 s | 0.3 MB | 102 KB |
+
+Keep it fast when you change things:
+
+- Put new photos in `assets/` and link to them (`../assets/name.webp` from an example). Do not build photos into the HTML file.
+- Give every `<img>` below the first screen `loading="lazy"`.
+- A new example that is still one big file with its photos built in will work, but it will load slowly until it is slimmed the same way.
+- If another chat edits an example, it should start from the file that is on GitHub now, not from an older copy with the photos built in.
 
 ## Publish on GitHub Pages (one time)
 
-1. Upload `index.html`, `README.md`, `.nojekyll` and the `examples` folder to the top level of this repository, on the `main` branch. Drag the `examples` folder itself onto the upload page so GitHub keeps the folder.
+1. Upload `index.html`, `README.md`, `.nojekyll` and the `examples` and `assets` folders to the top level of this repository, on the `main` branch. Drag the folders themselves onto the upload page so GitHub keeps them.
 2. In the repository, open **Settings > Pages**.
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick **main** and **/ (root)**, and click **Save**.
 4. After a minute or two, the site goes live at the address at the top of this file.
@@ -64,7 +91,7 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
     desc:'One or two sentences about the concept.', tags:['Tag one','Tag two']},
    ```
 
-3. A new tab and an overview card appear on their own. `shot` can hold a screenshot as a data URI. If it's `null`, the card has no picture.
+3. A new tab and an overview card appear on their own. `shot` is the path to a screenshot in `assets/` (about 960 × 600). If it's `null`, the card has no picture.
 4. To include it in the "At a glance" table, add a line for it to the `GLANCE` list just below `EXAMPLES`.
 5. Upload both files. The live site updates within a minute or two.
 
@@ -99,7 +126,7 @@ They still open by direct link:
 - Example 8's yellow bar and its Presenter notes panel are only for reviewing, and the live site would not have them. The notes list what changed from the live site, and "Show me" jumps to each change.
 - Example 8 has a link for each page. Add `#/homes`, `#/features`, `#/financing`, `#/dealers`, `#/business`, `#/about`, `#/support`, `#/blog` or `#/contact` to its direct link, for example `examples/example-10.html#/homes`.
 - In Example 8, dashed boxes mark photos and files that still need to be added, and the payment estimator opens with sample numbers, not Legacy prices or rates.
-- Example 9 (This is Legacy.) is a hybrid of Example 2 and Example 8, built to load fast. It keeps Example 2's look and tagline headline and Example 8's working pages, and puts the free catalog form on the first screen. Its file is 392 KB, against 3.2 MB for Example 2 and 1.8 MB for Example 8.
+- Example 9 (This is Legacy.) is a hybrid of Example 2 and Example 8, built to load fast. It keeps Example 2's look and tagline headline and Example 8's working pages, and puts the free catalog form on the first screen. Before the speed pass its file was 392 KB, against 3.2 MB for Example 2 and 1.8 MB for Example 8.
 - Example 9 uses the same 107 floorplans and 89 dealers as Example 8, read from the public Trove catalog and dealer locator on December 23, 2026. Replace them with the approved lists before launch.
 - Example 9's headline is a drawing, not live text, which keeps the file small. The script "Better." matches Examples 2, 5 and 6.
 - Example 9 has a link for each page. Add `#/homes`, `#/features`, `#/dealers`, `#/support` or `#/contact` to its direct link, for example `examples/example-11.html#/homes`. `#/home/financing` and `#/home/catalog` jump to those parts of its homepage.
