@@ -17,7 +17,7 @@ Open the site to see the overview. Each tab shows one example live, and you can 
 | 7 | Home in every season | The time of year | `examples/example-9.html` |
 | 8 | The whole site | Every page of the site, not only the homepage | `examples/example-10.html` |
 | 9 | This is Legacy. | The tagline and the catalog form on one screen | `examples/example-11.html` |
-| 10 | Website Punch List | The corrections list and plan for the January 2027 update (a project document, not a concept) | `examples/website-punch-list.html` |
+| 10 | Website Punch List | The corrections list and plan for the January 2027 update (a project document, not a concept) | `website-punch-list.html` |
 
 The number is the example's place on the site. File names keep their original numbers, so links sent earlier still work. That is why Examples 7, 8 and 9 live in `example-9.html`, `example-10.html` and `example-11.html`.
 
@@ -31,7 +31,7 @@ Direct links to each example:
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-9.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-10.html
 - https://carolinalegacyhousing.github.io/prototype-site/examples/example-11.html
-- https://carolinalegacyhousing.github.io/prototype-site/examples/website-punch-list.html (Website Punch List)
+- https://carolinalegacyhousing.github.io/prototype-site/website-punch-list.html (Website Punch List)
 
 ## What's in the repo
 
@@ -102,7 +102,7 @@ On a free GitHub plan, Pages only works on a public repository. Private reposito
 Added December 30, 2026. Tab 10 is the Website Punch List: the running list of corrections for legacyhousing.com and the plan for the January 2027 website update. It is a project document, not a homepage concept.
 
 - In `index.html` its line in the `EXAMPLES` list carries `doc:true`. That keeps it out of the concept count ("9 complete homepage concepts") and out of the "At a glance" table, and labels its card "Project document".
-- To update it, replace `examples/website-punch-list.html` with the new version and upload. The tab picks it up on its own.
+- The page sits at the top level of the repository, next to `index.html`, with its card picture `website-punch-list.webp`. To update it, upload the new `website-punch-list.html` to the top level. The tab picks it up on its own.
 - Like every page here it has a "noindex" tag, but the repository is public, so anyone with the link can read it.
 
 ## Retired prototypes
