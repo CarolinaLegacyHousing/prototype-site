@@ -174,7 +174,11 @@ const EXAMPLES=[
    tags:['10 working pages','107 floorplans','Compare three','89 dealers','Presenter notes','Fixes from the site diagnosis']},
   {id:'example-11',name:'This is Legacy.',file:'examples/example-11.html',shot:'assets/34981b7b79cd.webp',date:'Dec 23, 2026',
    desc:'A light, fast hybrid of "Taller. Wider. Better." and "The whole site". It keeps the navy and yellow look and the tagline headline of the first, puts the free catalog form on the first screen, and has the working pages of the second: a finder for all 107 floorplans with a page for each one, a three-way compare, a search of the 89 dealers, standard features, owner support and one contact form. The whole file is 392 KB.',
-   tags:['Catalog form on the first screen','392 KB file','107 floorplans','Compare three','89 dealers','Navy and logo yellow']}
+   tags:['Catalog form on the first screen','392 KB file','107 floorplans','Compare three','89 dealers','Navy and logo yellow']},
+  // doc:true marks a project document. It gets a tab and a card, and is left out of the concept count and the "At a glance" table.
+  {id:'website-punch-list',name:'Website Punch List',file:'examples/website-punch-list.html',shot:'assets/website-punch-list.webp',date:'Dec 30, 2026',doc:true,
+   desc:'The running list of corrections for legacyhousing.com and the plan for the January 2027 website update: 13 open items, each with the issue and the action for the developer, plus the kickoff meeting agenda.',
+   tags:['13 open items','January 2027 update plan','Kickoff agenda','Developer actions']}
 ];
 // One line per example for the "At a glance" table: [what it leads with, the feature that sets it apart].
 const GLANCE={
@@ -190,6 +194,8 @@ const GLANCE={
 };
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CONCEPTS=EXAMPLES.filter(e=>!e.doc);
+const what=(e,i)=>e.doc?e.name:`Example ${i+1}`;
 const tabs=[{id:'overview',label:'Overview'},...EXAMPLES.map((e,i)=>({id:e.id,n:i+1,label:e.name,soon:!e.file}))];
 
 $('#tabs').innerHTML=tabs.map(t=>`<button class="tab" role="tab" id="t-${t.id}" data-id="${t.id}" title="${esc(t.label)}" aria-selected="false" tabindex="-1">${t.n?`<span class="n">${t.n}</span>`:''}<span class="lbl">${esc(t.label)}${t.soon?' <span class="soon">(not added yet)</span>':''}</span></button>`).join('');
@@ -197,16 +203,16 @@ const fitTabs=()=>{const t=$('#tabs');t.classList.remove('compact');if(t.scrollW
 addEventListener('resize',fitTabs);fitTabs();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTabs);
 
 $('#cards').innerHTML=EXAMPLES.map((e,i)=>`<article class="ex">
-  ${e.file?`<button class="shot" type="button" data-go="${e.id}" aria-label="Review example ${i+1}">${e.shot?`<img src="${e.shot}" alt="" loading="lazy">`:''}</button>`
+  ${e.file?`<button class="shot" type="button" data-go="${e.id}" aria-label="Review ${esc(what(e,i))}">${e.shot?`<img src="${e.shot}" alt="" loading="lazy">`:''}</button>`
           :`<div class="shot empty">This example's file hasn't been added yet.<br>Add it as examples/${e.id}.html</div>`}
-  <h2><span class="num">Example ${i+1}</span><br>${esc(e.name)}</h2>
+  <h2><span class="num">${e.doc?'Project document':`Example ${i+1}`}</span><br>${esc(e.name)}</h2>
   <p>${esc(e.desc)}</p>
   <ul>${e.tags.map(t=>`<li>${esc(t)}</li>`).join('')}<li>${esc(e.date)}</li></ul>
-  ${e.file?`<div class="acts"><button class="btn" type="button" data-go="${e.id}">Review example ${i+1}</button><a class="lnk" href="${e.file}" target="_blank" rel="noopener">Open full page</a></div>`:''}
+  ${e.file?`<div class="acts"><button class="btn" type="button" data-go="${e.id}">${e.doc?'Open the punch list':`Review example ${i+1}`}</button><a class="lnk" href="${e.file}" target="_blank" rel="noopener">Open full page</a></div>`:''}
 </article>`).join('');
 
-$('#ovIntro').textContent=`${EXAMPLES.length} complete homepage concepts. Open a tab to try one live at desktop, tablet or phone width, or step through them with the arrows at the top.`;
-$('#glanceRows').innerHTML=EXAMPLES.map((e,i)=>{const g=GLANCE[e.id]||['',''];return `<tr><th scope="row"><span class="n">${i+1}</span>${esc(e.name)}</th><td data-l="Leads with">${esc(g[0])}</td><td data-l="Stand-out feature">${esc(g[1])}</td><td>${e.file?`<button class="lnk" type="button" data-go="${e.id}">Review<span class="sr"> example ${i+1}</span></button>`:''}</td></tr>`;}).join('');
+$('#ovIntro').textContent=`${CONCEPTS.length} complete homepage concepts, plus the Website Punch List for the January 2027 update. Open a tab to try one live at desktop, tablet or phone width, or step through them with the arrows at the top.`;
+$('#glanceRows').innerHTML=CONCEPTS.map((e,i)=>{const g=GLANCE[e.id]||['',''];return `<tr><th scope="row"><span class="n">${i+1}</span>${esc(e.name)}</th><td data-l="Leads with">${esc(g[0])}</td><td data-l="Stand-out feature">${esc(g[1])}</td><td>${e.file?`<button class="lnk" type="button" data-go="${e.id}">Review<span class="sr"> example ${i+1}</span></button>`:''}</td></tr>`;}).join('');
 $('#glanceRows').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
 let width='desktop';
 const show=id=>{
@@ -218,11 +224,11 @@ const show=id=>{
   $('#tools').hidden=!(ex&&ex.file);
   if(ex){
     $('#p-view').setAttribute('aria-labelledby','t-'+id);
-    $('#stepLabel').textContent=`Example ${EXAMPLES.indexOf(ex)+1} of ${EXAMPLES.length}`;
+    $('#stepLabel').textContent=ex.doc?ex.name:`Example ${EXAMPLES.indexOf(ex)+1} of ${CONCEPTS.length}`;
     const v=$('#viewer');
     if(ex.file){
       $('#openFull').href=ex.file;
-      if(v.dataset.id!==id){v.innerHTML=`<iframe src="${ex.file}" title="Example ${EXAMPLES.indexOf(ex)+1}: ${esc(ex.name)}"></iframe>`;v.dataset.id=id;}
+      if(v.dataset.id!==id){v.innerHTML=`<iframe src="${ex.file}" title="${ex.doc?esc(ex.name):`Example ${EXAMPLES.indexOf(ex)+1}: ${esc(ex.name)}`}"></iframe>`;v.dataset.id=id;}
     }else{
       v.innerHTML=`<div class="missing"><h2>Example ${EXAMPLES.indexOf(ex)+1} isn't in the repo yet</h2><p>${esc(ex.desc)}</p><p>Add its HTML file as <code>examples/${ex.id}.html</code>, then set <code>file:'examples/${ex.id}.html'</code> for it in the <code>EXAMPLES</code> list in <code>index.html</code>.</p></div>`;v.dataset.id=id;
     }

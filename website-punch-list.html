@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Website Punch List | Legacy Housing</title>
+<style>html{box-sizing:border-box}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #f3f5f7;
+    --paper-raised: #ffffff;
+    --ink: #1b2733;
+    --ink-soft: #46545f;
+    --ink-faint: #7c8994;
+    --line: #d3dbe1;
+    --line-strong: #aebbc4;
+    --blueprint: #2a5c8a;
+    --blueprint-soft: #e5edf4;
+    --redline: #a83f28;
+    --redline-soft: #f7e6e0;
+    --resolved: #2f6f4f;
+    --resolved-soft: #e2efe7;
+    --info: #8a6d1f;
+    --info-soft: #f5eed9;
+    --shadow: 0 1px 2px rgba(27,39,51,0.06), 0 8px 20px -12px rgba(27,39,51,0.18);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #121a22;
+      --paper-raised: #182430;
+      --ink: #e7edf2;
+      --ink-soft: #aab8c3;
+      --ink-faint: #7c8994;
+      --line: #2a3946;
+      --line-strong: #3c4e5c;
+      --blueprint: #7fb1de;
+      --blueprint-soft: #1c2f3f;
+      --redline: #e3937a;
+      --redline-soft: #3a2620;
+      --resolved: #8fcdad;
+      --resolved-soft: #1d3327;
+      --info: #e0c374;
+      --info-soft: #362d18;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #121a22;
+    --paper-raised: #182430;
+    --ink: #e7edf2;
+    --ink-soft: #aab8c3;
+    --ink-faint: #7c8994;
+    --line: #2a3946;
+    --line-strong: #3c4e5c;
+    --blueprint: #7fb1de;
+    --blueprint-soft: #1c2f3f;
+    --redline: #e3937a;
+    --redline-soft: #3a2620;
+    --resolved: #8fcdad;
+    --resolved-soft: #1d3327;
+    --info: #e0c374;
+    --info-soft: #362d18;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.5;
+    padding: clamp(20px, 4vw, 56px);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  h1, h2, h3 { font-family: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif; text-wrap: balance; margin: 0; }
+
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+  /* ---- Title block ---- */
+  .titleblock {
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--paper-raised);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .titleblock-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .titleblock-top .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--blueprint);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .titleblock-top h1 { font-size: 26px; font-weight: 700; color: var(--ink); }
+  .titleblock-top .subtitle { color: var(--ink-soft); font-size: 14.5px; margin-top: 4px; }
+  .doc-mark {
+    flex-shrink: 0;
+    text-align: right;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+  }
+  .doc-mark strong { color: var(--ink); font-weight: 600; }
+
+  .titleblock-fields {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .field {
+    padding: 12px 16px;
+    border-right: 1px solid var(--line);
+  }
+  .field:last-child { border-right: none; }
+  .field .label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .field .value { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .field .value.count-open { color: var(--redline); }
+  .field .value.count-resolved { color: var(--resolved); }
+
+  /* ---- Section headers ---- */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 32px 0 14px;
+  }
+  .section-head h2 { font-size: 15px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-soft); }
+  .section-head .rule { flex: 1; height: 1px; background: var(--line); }
+
+  /* ---- Punch items ---- */
+  .items { display: flex; flex-direction: column; gap: 14px; }
+
+  .item {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line-strong);
+    border-radius: 3px;
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+  }
+  .item.status-open { border-left-color: var(--redline); }
+  .item.status-info { border-left-color: var(--info); }
+  .item.status-resolved { border-left-color: var(--resolved); }
+
+  .item-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .item-id {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.02em;
+  }
+  .item-title { font-size: 16.5px; font-weight: 600; margin-top: 2px; }
+  .item-location {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--blueprint);
+    background: var(--blueprint-soft);
+    padding: 2px 7px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  .badges { display: flex; gap: 6px; flex-shrink: 0; }
+  .badge {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge.status-open { color: var(--redline); background: var(--redline-soft); }
+  .badge.status-info { color: var(--info); background: var(--info-soft); }
+  .badge.status-resolved { color: var(--resolved); background: var(--resolved-soft); }
+  .badge.priority-high { color: var(--redline); background: var(--redline-soft); }
+  .badge.priority-medium { color: var(--info); background: var(--info-soft); }
+
+  .item-body { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .kv { display: flex; gap: 10px; font-size: 14px; }
+  .kv .k {
+    flex-shrink: 0;
+    width: 108px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 2px;
+  }
+  .kv .v { color: var(--ink); }
+  .kv .v.soft { color: var(--ink-soft); font-style: italic; }
+
+  .item-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  /* ---- How this works ---- */
+  .howitworks {
+    margin-top: 36px;
+    background: var(--blueprint-soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 20px;
+  }
+  .howitworks h2 {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--blueprint);
+    margin-bottom: 8px;
+  }
+  .howitworks ol {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .howitworks li::marker { font-family: "IBM Plex Mono", monospace; color: var(--blueprint); font-weight: 600; }
+
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  /* ---- Notes & Inspiration ---- */
+  .notes-intro { font-size: 14px; color: var(--ink-soft); margin: -4px 0 14px; }
+  .item.note { border-left-color: var(--blueprint); }
+  .note-title-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .note ul, .note ol { margin: 10px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
+  .note li::marker { color: var(--blueprint); }
+  .note p { font-size: 14px; margin-top: 10px; }
+  .note .callout { margin-top: 12px; background: var(--blueprint-soft); border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; font-size: 14px; }
+  .note .callout strong:first-child { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blueprint); display:block; margin-bottom: 4px; }
+  .tbl-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 3px; }
+  .tbl { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
+  .tbl th { text-align: left; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); background: var(--blueprint-soft); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .tbl td { vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl td:first-child { font-weight: 600; }
+  .badge.status-note { color: var(--blueprint); background: var(--blueprint-soft); }
+
+  @media (max-width: 620px) {
+    .titleblock-fields { grid-template-columns: repeat(2, 1fr); }
+    .field:nth-child(2) { border-right: none; }
+    .field { border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<div class="titleblock">
+  <div class="titleblock-top">
+    <div>
+      <span class="eyebrow">Legacy Housing &middot; legacyhousing.com</span>
+      <h1>Website Punch List</h1>
+      <div class="subtitle">Running log of corrections to hand off to the web developer &middot; January 2027 website update, led by Carolina</div>
+    </div>
+    <div class="doc-mark">
+      DOC&nbsp;NO. <strong>WPL-2026-01</strong><br>
+      OPENED <strong>01 SEP 2026</strong><br>
+      PREPARED BY <strong>Carolina Cravens</strong>
+    </div>
+  </div>
+  <div class="titleblock-fields">
+    <div class="field">
+      <span class="label">Total items</span>
+      <span class="value" id="stat-total">13</span>
+    </div>
+    <div class="field">
+      <span class="label">Open</span>
+      <span class="value count-open" id="stat-open">13</span>
+    </div>
+    <div class="field">
+      <span class="label">Resolved</span>
+      <span class="value count-resolved" id="stat-resolved">0</span>
+    </div>
+    <div class="field">
+      <span class="label">Last updated</span>
+      <span class="value">30 Dec 2026</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-head">
+  <h2>January 2027 website update &mdash; the plan</h2>
+  <div class="rule"></div>
+</div>
+<div class="notes-intro">Dec 22, 2026 &middot; Kira announced the January update to the team: Carolina leads it once the catalog is finished, builds the list of changes (this page) and coordinates with whoever manages each part of the site. Kira will bring everyone together to agree on a timeline and assign responsibilities.</div>
+<div class="items" id="plan">
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">Homepage prototypes (ready to review)</div>
+      <span class="badge status-note">Live</span>
+    </div>
+    <ul><li>Review hub: <a href="https://carolinalegacyhousing.github.io/prototype-site/" target="_blank" rel="noopener" style="color:var(--blueprint);">Legacy Housing Prototypes</a> &mdash; each concept is a complete homepage you can open at desktop, tablet or phone width.</li><li>Built in the Legacy design system (Legacy Blue and gold, house mark, Archivo type) so whichever concept wins can go straight into the build.</li><li>Ask: everyone picks a favorite concept and notes what to keep from the others before the kickoff meeting.</li></ul>
+  </div>
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">Current site: what we are working with</div>
+    </div>
+    <ul><li>WordPress with the Flatsome theme, page builder editing.</li><li>Admin bar as of Dec 30: 2 updates pending, SEO plugin flagging 3 issues, link checker showing <strong>210 links unchecked</strong> &mdash; run the link check before launch so no broken links carry over.</li><li>Menu today: Home, Floorplans, Features, Map Your Home, Find A Dealer, About, Investors, Blog, Contact, plus Facebook, Instagram, X and LinkedIn.</li><li>Until the GitHub + Netlify move (PL-008) is decided, edits still happen in WordPress. Claude cannot reach this site yet: it is self-hosted, so it would need Jetpack connected to Carolina&rsquo;s WordPress.com account, or Trove&rsquo;s Claude connector (below).</li></ul>
+  </div>
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">Trove: Claude MCP connector</div>
+      <span class="badge status-info">Meeting to book</span>
+    </div>
+    <ul><li>John Connolly, CEO &amp; Co-Founder of Trove, emailed Dec 30 after talking with Kira. Trove connects manufactured-home factories, retailers and buyers, and manages the catalog and website work with us.</li><li>Trove set up a Claude MCP connector so the team can push catalog and website changes through Claude. Book the demo in January from John&rsquo;s email (Calendly link) and find out what the connector can read and change on the site.</li><li>Questions for the call: which site it connects to (the WordPress site or Trove&rsquo;s platform), who approves a change before it goes live, and whether it works with the prototypes if we move to GitHub + Netlify.</li></ul>
+  </div>
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">Kickoff meeting agenda (first week of January)</div>
+    </div>
+    <ol><li>Pick the homepage concept from the prototypes.</li><li>Walk the 13 open items below and assign an owner and a date to each.</li><li>Decide PL-008: stay on WordPress for January or move to GitHub + Netlify.</li><li>Confirm who manages each part of the site (hosting, DNS, dealer map, floor plans, blog, forms).</li><li>Set the review rule: nothing goes live until Carolina and Kira have checked it.</li></ol>
+  </div>
+</div>
+
+<div class="section-head">
+  <h2>Open items</h2>
+  <div class="rule"></div>
+</div>
+
+<div class="items">
+
+  <div class="item status-open">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-001</div>
+        <div class="item-title">Outdated "company-owned delivery fleet" claim</div>
+        <span class="item-location">/about</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-high">High priority</span>
+        <span class="badge status-open">Open</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">The About page states Legacy uses a "company&#8209;owned fleet for distribution." This is now out of date.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v">Remove or rewrite the fleet claim on <span class="mono">/about</span>. Confirm no current flyer, catalog, or other web copy repeats the "own delivery fleet" language &mdash; sweep the site for the phrase.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Also notify</span>
+        <span class="v">Marketing / web team should independently confirm the About page copy is corrected, since this claim may also live in print materials outside the developer's scope.</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 01 SEP 2026</span>
+      <span>SOURCE: FLAGGED BY CAROLINA</span>
+    </div>
+  </div>
+
+  <div class="item status-info">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-002</div>
+        <div class="item-title">Missing house photos &amp; unlisted house models</div>
+        <span class="item-location">/homes (site-wide)</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-medium">Medium priority</span>
+        <span class="badge status-info">Needs detail</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">Not every house currently on the site has photos, and some house models are not shown on the website at all.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v">Add photos to listings that are missing them; add the missing house models once identified below.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">Specific model names/numbers for the missing photos and the unlisted houses &mdash; add these as they're identified so the developer has an exact list.</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 01 SEP 2026</span>
+      <span>SOURCE: FLAGGED BY CAROLINA</span>
+    </div>
+  </div>
+
+  <div class="item status-open">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-003</div>
+        <div class="item-title">Site is not mobile-friendly</div>
+        <span class="item-location">sitewide</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-high">High priority</span>
+        <span class="badge status-open">Open</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">The website looks bad on phones &mdash; layout, text, and images don't adapt to a small screen the way they should.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v">Make the site responsive on mobile: check menus, images, text sizing, and layout on phone-width screens across the main pages, not just one.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">Screenshots of the specific pages/screens that look broken on a phone would help the developer pinpoint the fix &mdash; add these if you can grab them.</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 02 SEP 2026</span>
+      <span>SOURCE: FLAGGED BY CAROLINA</span>
+    </div>
+  </div>
+
+  <div class="item status-info">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-004</div>
+        <div class="item-title">"Who we are" content needs updating &mdash; differentiators, team, vertical integration</div>
+        <span class="item-location">/about</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-medium">Medium priority</span>
+        <span class="badge status-info">Needs detail</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">The About page doesn't fully cover what makes Legacy unique &mdash; our differentiating features, who's actually on the team, and our vertical integration (we control manufacturing, retail, and financing/insurance in-house).</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v">Update <span class="mono">/about</span> to add or refresh three sections: (1) unique features / what sets Legacy apart, (2) a "who we are" team section, (3) an explanation of Legacy's vertical integration.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">Carolina to provide: the specific differentiators to highlight, team names/titles/photos, and the exact vertical-integration story (which stages Legacy owns) &mdash; add these as they're finalized.</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 02 SEP 2026</span>
+      <span>SOURCE: FLAGGED BY CAROLINA</span>
+    </div>
+  </div>
+
+  <div class="item status-open">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-005</div>
+        <div class="item-title">Floor plan image is pixelated &mdash; Workforce O&#8209;16&times;76&#8209;66AOF</div>
+        <span class="item-location">/homes/legacy-housing-workforce-housing-o-1676-66aof</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-medium">Medium priority</span>
+        <span class="badge status-open">Open</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">The floor plan image on the <a href="https://trove.legacyhousing.com/homes/legacy-housing-workforce-housing-o-1676-66aof" target="_blank" rel="noopener" style="color:var(--blueprint);">Workforce O-16&times;76-66AOF</a> listing is pixelated / low resolution.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v">Replace the floor plan image with a higher-resolution version on this listing.</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 02 SEP 2026</span>
+      <span>SOURCE: FLAGGED BY CAROLINA</span>
+    </div>
+  </div>
+
+  <div class="item status-info">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-006</div>
+        <div class="item-title">Add photos from the 2026 Biloxi &amp; Louisville MH Shows</div>
+        <span class="item-location">page TBD (News/Events or Gallery)</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-medium">Medium priority</span>
+        <span class="badge status-info">Needs detail</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">Photos from the 2026 Biloxi MH Show and the 2026 Louisville MH Show need to be added to the website.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v">Add a photo set/gallery for each show once the images and target page are provided.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">The actual photo files from both shows, and where on the site they should live (e.g. a News/Events page or a dedicated gallery) &mdash; Carolina to provide/decide.</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 09 SEP 2026</span>
+      <span>SOURCE: FLAGGED BY CAROLINA</span>
+    </div>
+  </div>
+
+  <div class="item status-open">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-007</div>
+        <div class="item-title">Build &amp; add the new Hard Money Lending page</div>
+        <span class="item-location">new page (URL slug TBD)</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-high">High priority</span>
+        <span class="badge status-open">Open</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">Legacy is launching a hard money / private lending program and needs a new page on the website for it. Carolina is designing the page herself in the design canvas below; once it's ready she'll hand it to the web developer (to be hired) to build.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Source request</span>
+        <span class="v">Email &ldquo;Hard money lending Website&rdquo; from <strong>Abhishek Shingre</strong> (Finance Analyst) to Carolina, Tue 8 Sep 2026, 3:53 PM. Attached: the private lending data worksheet (Excel) and the Hard Money Lending application (PDF).
+          <ul style="margin:6px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+            <li><strong>Requested directly by the CFO</strong> through the Finance team, so this page has to be one of the strongest on the site (see PL-011).</li><li>Keep the application <strong>simple</strong> so it brings in as many leads as possible; Legacy can then be selective about who it lends to.</li>
+            <li>Keep the <strong>important data points visible</strong> so it comes across as professional, but still easy to understand and apply.</li>
+            <li>Style reference: <a href="https://www.kiavi.com/lp/hard-money-loans" target="_blank" rel="noopener" style="color:var(--blueprint);">kiavi.com/lp/hard-money-loans</a> (layout and flow, not branding).</li>
+            <li><strong>No federal investor logo</strong>, as Keaton&rsquo;s team is leading this business. The design reads this as no Equal Housing or other federal-style badge &mdash; confirm with Abhishek.</li>
+          </ul>
+          <span style="display:block; margin-top:8px;">Source files kept: the application PDF and the private lending worksheet (Excel) are saved in the Claude conversation and inside the developer package, so they can be recovered at any time.</span>
+        </span>
+      </div>
+      <div class="kv">
+        <span class="k">Page must have</span>
+        <span class="v">
+          <ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+            <li>The loan application itself, on-page (short lead form to start, per the design)</li>
+            <li>A clear, elegant eligibility check &mdash; visitors can tell at a glance whether they likely qualify before applying (see "Do You Qualify?" section in the design)</li>
+            <li>The full Data Sheet / Application PDF embedded on the page as a <strong>clickable, fillable, editable form</strong> &mdash; not just a static download or an email attachment. <em>Built in the HTML as a web form; the original PDF is also already fillable and is offered as a download.</em></li>
+            <li>A clear, obvious path from "I qualify" straight into the application</li>
+          </ul>
+        </span>
+      </div>
+      <div class="kv">
+        <span class="k">Navigation</span>
+        <span class="v">Add this page as its own item in the <strong>top navigation</strong>. It should NOT be featured on the homepage.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v">Build the page from the design canvas (desktop &amp; mobile artboards, with the eligibility section and fillable-application callout already drafted) and add it to the live site: <a href="https://claude.ai/code/artifact/062df3c8-b2e6-4310-be9f-259f50d5f876" target="_blank" rel="noopener" style="color:var(--blueprint);">Legacy Hard Money Lending &mdash; design canvas</a>. The full Data Sheet / Application PDF is the one Carolina uploaded (checklist, data sheet, credit authorization) &mdash; it needs to be implemented as a fillable web form, not just linked as a PDF.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">Final URL/nav slug, sign-off on the loan economics shown (rates, points, LTV/LTC/LTARV), how the eligibility check should actually route non-qualifying applicants, legal review of the disclaimer copy, and the technical approach for the fillable PDF (web form vs. interactive PDF embed) &mdash; all flagged directly on the design. Also from the worksheet: confirm the speed claims (1&ndash;3 day term sheet, 5&ndash;14 day close, 2&ndash;4 day draws), decide whether to publish the &ldquo;620 FICO&rdquo; note, tie the $5M maximum to an approval limit, and fill the items it marks &ldquo;TO FILL&rdquo; (year established, lending phone and email, page URL, lending experience, late fee).</span>
+      </div>
+      <div class="kv">
+        <span class="k">Note</span>
+        <span class="v soft">Marketing/promotion of this page (getting people to apply) is Carolina's own follow-up task, separate from the developer build.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Handoff files</span>
+        <span class="v soft">Developer package (23 Oct 2026, saved in the Claude conversation as a zip): (1) the responsive HTML page, now including the full 14-section Data Sheet / Application as a working web form; (2) a 7-page Word brief; (3) Abhishek&rsquo;s original application PDF, which is already fillable (159 fields); (4) the private lending worksheet (Excel); (5) a README. The design canvas below was updated to match (v4).</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 09 SEP 2026 &middot; UPDATED 23 OCT 2026</span>
+      <span>SOURCE: ABHISHEK SHINGRE (FINANCE), 8 SEP 2026</span>
+    </div>
+  </div>
+
+  <div class="item status-open">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-008</div>
+        <div class="item-title">Move the website off WordPress to GitHub + Netlify so changes go live in minutes</div>
+        <span class="item-location">legacyhousing.com (whole marketing site)</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-high">High priority</span>
+        <span class="badge status-open">Open</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Goal</span>
+        <span class="v">Remove every delay in updating the website. Today a change waits on the WordPress admin, plugin and theme updates, and the developer. After the move the site lives as files in GitHub: Claude edits the file, the host publishes it automatically in about a minute, there is a private preview link first, and any mistake rolls back with one click.</span>
+      </div>
+      <div class="kv">
+        <span class="k">What we found</span>
+        <span class="v"><strong>legacyhousing.com</strong> appears to run on WordPress (WordPress file paths and the Google Site Kit plugin show up on the page). <strong>trove.legacyhousing.com</strong> (home listings, floor plans, design tool) is a <em>separate</em> app, &ldquo;Powered by BuildTrove.com&rdquo;, and is not WordPress, so this move does not change it. Items like PL-005 (pixelated floor plan) are fixed there, not here.</span>
+      </div>
+      <div class="kv">
+        <span class="k">The list</span>
+        <span class="v"><span style="display:block;">Everything it takes, in order:</span><div style="margin-top:10px;"><strong>Phase 1 &mdash; Decide &amp; get access (Carolina / Kira / IT)</strong><ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li>Approve the move off WordPress, and name <strong>who has final say on publishing</strong> (today that is the person who logs in to WordPress).</li><li>Pick the host. Recommended: <strong>GitHub (code) + Netlify (hosting)</strong>. Alternatives: Cloudflare Pages or Vercel. Plain GitHub Pages works but has no built-in form handling. Check current plan limits and pricing before choosing &mdash; a company site with forms will likely need a paid plan.</li><li>Create <strong>company-owned</strong> GitHub and Netlify accounts (not a personal login), with at least two admins.</li><li>Collect access: current WordPress admin, the hosting account, the domain registrar / DNS, Google Analytics / Search Console, and the email service behind the contact forms.</li></ul></div><div style="margin-top:10px;"><strong>Phase 2 &mdash; Set up the pipeline (developer, one time)</strong><ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li>Private GitHub repo for the site; Netlify connected so every saved change <strong>auto-publishes in about a minute</strong>.</li><li>Turn on <strong>deploy previews</strong> (a private test link for every change before it goes live) and one-click rollback.</li><li>Connect Claude to the repo so it can edit files and publish directly (connection method to be confirmed with IT).</li></ul></div><div style="margin-top:10px;"><strong>Phase 3 &mdash; Back up &amp; export WordPress</strong><ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li>Full backup first: files, database and the media library. Keep it for at least 90 days.</li><li>Export all pages, blog posts and images. Inventory every plugin and what it does, so nothing silently disappears.</li><li>Decide the build: plain HTML or a static framework such as Astro (developer recommendation). Blog posts convert to simple text files.</li></ul></div><div style="margin-top:10px;"><strong>Phase 4 &mdash; Rebuild the site as static files</strong><ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li>Rebuild each page and template to match the current look (or take the chance to fix the mobile layout &mdash; see PL-003). Navigation: Home, Floorplans, Features, Map Your Home, Find A Dealer, About, Investors, Blog, Contact, plus the new Hard Money Lending page (PL-007).</li><li>Re-upload and compress all images so pages load fast.</li><li>Add the new Hard Money Lending page straight from the finished HTML (PL-007).</li><li>Do not rebuild anything related to ENERGY STAR Partner; it is being removed (PL-009).</li></ul></div><div style="margin-top:10px;"><strong>Phase 5 &mdash; Replace what WordPress did behind the scenes</strong><ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li><strong>Forms</strong> (catalog request, contact, hard money lead/application): switch to a form service such as Netlify Forms, with email notifications, spam protection, and a hand-off to wherever leads are tracked. The loan application collects sensitive financial details, so agree on secure handling with Finance and legal before launch.</li><li><strong>Find A Dealer</strong> and other data-driven lists: move to a simple data file that Claude can update.</li><li><strong>Google Analytics / Site Kit</strong>, Search Console, AdSense (if still used) and Pinterest verification: re-install the tags directly in the new site.</li><li>Links out to the other Legacy sites (Trove listings, dealer portal, financing, oilfield homes, investor relations) &mdash; keep working.</li></ul></div><div style="margin-top:10px;"><strong>Phase 6 &mdash; Protect Google rankings (SEO)</strong><ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li>Keep every existing page address the same, or add a <strong>301 redirect</strong> from each old address to its new one.</li><li>Carry over page titles, descriptions, social-share images and canonical tags; generate sitemap.xml and robots.txt; submit the sitemap in Search Console.</li><li>Crawl the old and new sites and compare, so no page is lost.</li></ul></div><div style="margin-top:10px;"><strong>Phase 7 &mdash; Test on a private preview</strong><ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li>Check on a real phone and a desktop; test every form end to end; check every link and image; compare page speed to today.</li><li>Carolina and Kira sign off on the preview before anything goes live.</li></ul></div><div style="margin-top:10px;"><strong>Phase 8 &mdash; Go live</strong><ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li>Lower the DNS TTL a day ahead, then point the domain to Netlify and confirm the SSL certificate. <strong>Do not touch email (MX) records</strong> so company email keeps working.</li><li>Keep WordPress running quietly as a fallback for about 30 days, then cancel the old WordPress hosting.</li><li>Watch Search Console for crawl errors for the first few weeks.</li></ul></div></span>
+      </div>
+      <div class="kv">
+        <span class="k">Stays outside this move</span>
+        <span class="v">Trove listings (BuildTrove) and the separate sites legacydealers.com, financeamobilehome.com, legacyoilfieldhomes.com and investors.legacyhousingcorp.com. Ask BuildTrove how listing and floor plan updates can be made faster, or whether Legacy can control that content directly.</span>
+      </div>
+      <div class="kv">
+        <span class="k">What this unlocks</span>
+        <span class="v">Once live, Claude can make copy, image, page and navigation changes directly. PL-001 to PL-004, PL-006 and PL-007 (copy, photos and pages) could then be done in the same day instead of waiting on a developer, and the web developer role shrinks to the one-time setup and any future custom features.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">Approval and budget, who owns the GitHub and Netlify accounts, who signs off on publishing, how Claude gets access to the repo, whether anyone besides Carolina edits the site today, and the plugin inventory from the live WordPress admin (it may reveal features not visible from outside).</span>
+      </div>
+      <div class="kv">
+        <span class="k">Note</span>
+        <span class="v soft">Suggested hiring brief for the developer: &ldquo;Migrate legacyhousing.com from WordPress to a static, Git-based site on Netlify with forms, redirects and analytics preserved, and hand over a repo Claude can edit.&rdquo;</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 29 OCT 2026</span>
+      <span>SOURCE: FLAGGED BY CAROLINA</span>
+    </div>
+  </div>
+
+  <div class="item status-open">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-009</div>
+        <div class="item-title">Remove everything related to ENERGY STAR Partner from the website</div>
+        <span class="item-location">sitewide (footer, floorplan / features pages, media library)</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-high">High priority</span>
+        <span class="badge status-open">Open</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">Carolina sent the ENERGY STAR Partner logo (blue badge reading &ldquo;ENERGY STAR PARTNER&rdquo;) with the instruction to eliminate everything related to it from the website, as part of the website update.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v"><ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li>Remove the ENERGY STAR Partner logo / badge image wherever it appears.</li><li>Remove ENERGY STAR text mentions and claims (partner, certified, qualified) and the footer link to energystar.gov.</li><li>Delete the logo files from the media library and clear any image alt text or captions that mention it, so it cannot reappear.</li><li>Search the whole site, including blog posts, PDFs and brochures linked from the site, for &ldquo;ENERGY STAR&rdquo;, and confirm nothing is left.</li><li>When the site moves off WordPress (PL-008), do <strong>not</strong> carry any of this over.</li></ul></span>
+      </div>
+      <div class="kv">
+        <span class="k">Also notify</span>
+        <span class="v">Marketing should check whether print materials (flyers, catalogs, trade show graphics) and the Trove listings (BuildTrove) also show the badge, since those are outside the developer&rsquo;s site edit.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">Carolina to confirm the scope: remove the badge and all ENERGY STAR wording, or only the Partner logo and keep factual energy-efficiency specs on individual home pages. This item assumes everything goes.</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 29 OCT 2026</span>
+      <span>SOURCE: FLAGGED BY CAROLINA</span>
+    </div>
+  </div>
+
+  <div class="item status-info">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-010</div>
+        <div class="item-title">Add an AI sales chatbot to the new site, with a hand-off to a sales rep</div>
+        <span class="item-location">new feature (all pages)</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-medium">Medium priority</span>
+        <span class="badge status-info">Needs detail</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Goal</span>
+        <span class="v">A chat window that acts as the company&rsquo;s personal secretary: it answers customers&rsquo; basic questions about the homes, and connects the visitor to a sales rep 100% of the time. It must be very user-friendly and attractive, so the website practically does the sales job.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Recommendation</span>
+        <span class="v">Build our own chat window into the new site, powered by Claude Sonnet 5.5 through the API, with floor plans, locations and FAQs loaded in and a &ldquo;talk to a sales rep&rdquo; hand-off on every conversation. OpenAI Responses API + ChatKit is a solid alternative (the older Assistants API shut down Aug 26, 2026 and Agent Builder shuts down Nov 30, 2026). Intercom Fin is the quickest but least custom. Prices and dates are unverified; recheck before deciding.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Bot must have</span>
+        <span class="v"><ul style="margin:4px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li>Floor plans, prices, sizes and locations as knowledge, kept current</li><li>Search homes by size, beds, budget and nearest location</li><li>Lead form (name, phone, location, home of interest) going straight to a sales rep</li><li>Clear limits: no promises on financing approval or final pricing</li></ul></span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v"><strong>Jaena Orozco is building the chatbot.</strong> Install the chat window on the site once it is on the new setup (PL-008). Details and comparison are in the project notes &ldquo;Legacy Website &mdash; Notes &amp; Inspiration&rdquo;.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">Which CRM or inbox the leads go to, final choice of AI provider, and how the bot reads the home inventory that lives on trove.legacyhousing.com (BuildTrove).</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 29 OCT 2026</span>
+      <span>SOURCE: FLAGGED BY CAROLINA</span>
+    </div>
+  </div>
+
+  <div class="item status-open">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-011</div>
+        <div class="item-title">Finance team (CFO) page request &mdash; this is the Hard Money Lending page (same as PL-007)</div>
+        <span class="item-location">new page, built under PL-007</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-high">High priority</span>
+        <span class="badge status-open">Open</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">The brand-new page asked for by Legacy&rsquo;s finance team, requested directly by the CFO, is the <strong>Hard Money Lending page</strong>. Carolina confirmed this by attaching its design canvas (the same one linked in PL-007). It is not a second page, and it is separate from the sales and floor-plan pages. Because the CFO asked for it directly, it has to be one of the strongest parts of the site.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v">No separate build. Everything for this page is tracked in PL-007: <a href="https://claude.ai/code/artifact/062df3c8-b2e6-4310-be9f-259f50d5f876" target="_blank" rel="noopener" style="color:var(--blueprint);">design canvas</a>, HTML page, Word brief and developer package.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">The open questions listed under PL-007 (rates, points and leverage sign-off, speed claims, legal footer, where submissions go). Confirm the finance team&rsquo;s name (possibly AP) if it matters for the page copy.</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 29 OCT 2026 &middot; UPDATED 29 OCT 2026</span>
+      <span>SOURCE: CAROLINA / CFO REQUEST</span>
+    </div>
+  </div>
+
+  <div class="item status-info">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-012</div>
+        <div class="item-title">Reference research for the new site: Heritage, Dealer portal and design inspiration</div>
+        <span class="item-location">research (no live page)</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-medium">Medium priority</span>
+        <span class="badge status-info">Needs detail</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">Study other sites for ideas: <strong>Heritage</strong> (copy the best parts and improve on them), the <strong>dealer website</strong> (well-organized floor plans, out of date but a good guide to what the new site should portray), and the design references Carolina loves (<a href="https://dribbble.com/shots/27368492-The-Real-Estate-Fund-Branding-Web-Design" target="_blank" rel="noopener" style="color:var(--blueprint);">The Real Estate Fund on Dribbble</a> plus one more link still to be confirmed). Cavco was dropped from the list.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v">None yet. Findings feed the new site design and the rebuild (PL-008).</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">Carolina to resend the second design link (the pasted one is a Microsoft safe-links page, not the design itself). Links: <a href="https://heritagehousing.net/" target="_blank" rel="noopener" style="color:var(--blueprint);">Heritage Housing</a>, <a href="https://legacydealers.com/" target="_blank" rel="noopener" style="color:var(--blueprint);">Legacy Dealer Portal</a>. Notes are saved in the project as &ldquo;Legacy Website &mdash; Notes &amp; Inspiration&rdquo;.</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 29 OCT 2026</span>
+      <span>SOURCE: FLAGGED BY CAROLINA</span>
+    </div>
+  </div>
+
+  <div class="item status-open">
+    <div class="item-head">
+      <div>
+        <div class="item-id">PL-013</div>
+        <div class="item-title">Marketing page: make it more graphic and exciting</div>
+        <span class="item-location">marketing page</span>
+      </div>
+      <div class="badges">
+        <span class="badge priority-medium">Medium priority</span>
+        <span class="badge status-open">Open</span>
+      </div>
+    </div>
+    <div class="item-body">
+      <div class="kv">
+        <span class="k">Issue</span>
+        <span class="v">Kira (Nov 17, 2026): the marketing page is a little lackluster for a marketing page. It should be way more graphic and exciting, even if it&rsquo;s educational.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Dev action</span>
+        <span class="v">Rework the page with bolder visuals: larger photos, graphics and more color, in the Legacy design system. Keep the educational content, change the presentation.</span>
+      </div>
+      <div class="kv">
+        <span class="k">Still needed</span>
+        <span class="v soft">Carolina to design the new layout before the developer builds it. The interactive newsletter page planned for January 2027 should match this look.</span>
+      </div>
+    </div>
+    <div class="item-footer">
+      <span>LOGGED 19 NOV 2026</span>
+      <span>SOURCE: KIRA, TEAMS CHAT</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-head">
+  <h2>Resolved items</h2>
+  <div class="rule"></div>
+</div>
+<div class="items" id="resolved-items">
+  <div class="kv" style="font-size:14px; color:var(--ink-faint); font-style:italic; padding: 4px 2px;">
+    Nothing resolved yet &mdash; items move here once the developer confirms a fix is live.
+  </div>
+</div>
+
+<div class="section-head">
+  <h2>Legacy Website &mdash; Notes &amp; Inspiration</h2>
+  <div class="rule"></div>
+</div>
+<div class="notes-intro">Oct 6, 2026 &middot; Direction to keep in mind when we design the new website. Related items: PL-010 chatbot, PL-011 Finance page, PL-012 reference research.</div>
+<div class="items" id="notes">
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">Heritage website (reference)</div>
+      
+    </div>
+    <ul><li>Site: <a href="https://heritagehousing.net/" target="_blank" rel="noopener" style="color:var(--blueprint);">heritagehousing.net</a></li><li>Friendly reminder of what Carolina told Claude before.</li><li>Deep dive into this website &mdash; look at all the details.</li><li>Take inspiration from it for the new Legacy website.</li><li>We can copy what they&rsquo;re doing, grab the best parts, and build on them.</li><li>This is part of Legacy as well, but we&rsquo;re going to redo it and make it better.</li></ul>
+  </div>
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">Dealer website</div>
+      
+    </div>
+    <ul><li>Site: <a href="https://legacydealers.com/" target="_blank" rel="noopener" style="color:var(--blueprint);">Legacy Dealer Portal (legacydealers.com)</a></li><li>Look at all the floor plans &mdash; everything is organized and easy to follow.</li><li>It isn&rsquo;t up to date, but it&rsquo;s a great guide to where things are.</li><li>Use it to formalize what we&rsquo;re trying to portray on the new site.</li><li>It&rsquo;s very extensive &mdash; spend time on it and keep it on hand as a reference.</li></ul>
+  </div>
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">Design inspiration</div>
+      <span class="badge status-info">1 link needed</span>
+    </div>
+    <ul><li>Carolina loves this: <a href="https://dribbble.com/shots/27368492-The-Real-Estate-Fund-Branding-Web-Design" target="_blank" rel="noopener" style="color:var(--blueprint);">The Real Estate Fund &mdash; Branding &amp; Web Design by DD NYC (Dribbble)</a>.</li><li>She also loves a second design, but the link pasted is a Microsoft safe-links page, not the design itself. Carolina to resend the original link.</li><li>Use both as the look-and-feel direction for the new Legacy site, together with the Heritage and Dealer portal references above.</li><li>The Cavco website was dropped from the reference list.</li></ul>
+  </div>
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">Website chatbot (sales assistant)</div>
+      
+    </div>
+    <ul><li><strong>Jaena Orozco is building the chatbot.</strong></li><li>Carolina has built a bot for a client&rsquo;s website before, using OpenAI&rsquo;s developer platform (platform.openai.com) &mdash; their API for building custom bots for a specific site.</li><li>Research whether OpenAI is still the best option, or whether Claude or something else in the industry is better for this bot.</li><li>The bot is our personal secretary: it answers customers&rsquo; questions about the houses, so we don&rsquo;t have to answer the basic ones ourselves.</li><li>It has to be very user-friendly &mdash; we&rsquo;re trying to convince people to choose us and buy our houses.</li><li>The website should practically do the sales job: people browse, want to buy, and then we connect them with a sales rep 100% of the time.</li><li>It has to be super attractive &mdash; people should think &ldquo;this website is awesome, it has all the information I need.&rdquo;</li></ul>
+  </div>
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">Chatbot options (research)</div>
+      
+    </div>
+
+    <div class="callout"><strong>Recommendation</strong>Build our own chat window into the new site, powered by Claude Sonnet 5.5 through the API, with the floor plans, locations and FAQs loaded in and a &ldquo;talk to a sales rep&rdquo; handoff on every conversation. OpenAI is a solid alternative; the model matters less than the house data and the handoff.</div>
+    <p>The way the earlier client bot was built is going away: OpenAI&rsquo;s Assistants API shut down on Aug 26, 2026, and its Agent Builder shuts down Nov 30, 2026. Any OpenAI bot now has to be built on the Responses API.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Option</th><th>What it is</th><th>Look and feel</th><th>Cost</th><th>Fit for us</th></tr></thead>
+      <tbody>
+        <tr><td>Claude API (Anthropic)</td><td>Model API we build on; Anthropic has a customer support guide but no ready-made chat widget</td><td>Fully custom &mdash; matches the new site&rsquo;s design</td><td>Sonnet 5.5: $2 in / $10 out per million tokens; Haiku 4.5: $1 / $5</td><td>Best for a branded, sales-focused bot we control</td></tr>
+        <tr><td>OpenAI Responses API + ChatKit</td><td>OpenAI&rsquo;s current API plus an embeddable chat window with widgets, file uploads and theming</td><td>Good out of the box; custom theming</td><td>Per-token API pricing</td><td>Fastest way to get a polished chat window; what Carolina used before, rebuilt on the new API</td></tr>
+        <tr><td>Intercom Fin (off the shelf)</td><td>Hosted AI support agent with built-in handoff to a human inbox</td><td>Intercom&rsquo;s widget, limited styling</td><td>From $0.99 per resolved conversation + $29&ndash;$132 per rep seat/month</td><td>Quickest launch, least custom; cost grows with traffic</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>What the bot needs, whichever we pick:</strong></p>
+    <ol><li>Our floor plans, prices, sizes and locations as its knowledge, kept current.</li><li>Tools to search homes by size, beds, budget and nearest location.</li><li>A lead form (name, phone, location, home of interest) that goes straight to a sales rep.</li><li>Clear limits: no promises on financing approval or final pricing &mdash; those go to the rep.</li></ol>
+    <p><strong>Rough cost:</strong> a typical 10-message chat on Sonnet 5.5 is about 3&ndash;5 cents (estimate).</p>
+    <div class="callout"><strong>Open question</strong>Which CRM or inbox should leads go to? Also recheck the prices and dates above against each vendor&rsquo;s current documentation before deciding.</div>
+  </div>
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">New page: Finance team request</div>
+      <span class="badge status-note">Confirmed: Hard Money Lending</span>
+    </div>
+    <p>We&rsquo;re adding a brand-new page to the website at the request of Legacy&rsquo;s finance team, not the sales team. The CFO asked for it directly, so this page has to be one of the strongest parts of the site.</p>
+    <ul><li>Requested by: the finance team (possibly called AP &mdash; to confirm), asked directly by the CFO.</li><li>It&rsquo;s a new page, separate from the sales and floor-plan pages.</li><li>Request details attached: <a href="https://claude.ai/code/artifact/062df3c8-b2e6-4310-be9f-259f50d5f876" target="_blank" rel="noopener" style="color:var(--blueprint);">Legacy Hard Money Lending &mdash; design canvas</a>. This confirms the page is the <strong>Hard Money Lending page</strong> (PL-007), not a second page.</li><li>We&rsquo;ll keep building and reviewing it together, using the open questions under PL-007.</li></ul>
+  </div>
+  <div class="item note">
+    <div class="note-title-row">
+      <div class="item-title" style="margin-top:0;">Idea for later: 3D floor plans (website and social only)</div>
+      <span class="badge status-note">Just a note &mdash; no action now</span>
+    </div>
+    <p>A reminder for Carolina, just to read. Not a punch item and not for the developer. Maybe we use it in the future.</p>
+    <ul><li>The website can eventually add normal printed 2D floor plans.</li><li>We already have some dollhouse photos (really cool) and the Matterport, which is already 3D.</li><li>The idea: someday, to elevate the homepage, make 3D floor plans. These have not been made yet.</li><li>Those 3D designs would only be used on the website or on social media.</li></ul>
+  </div>
+</div>
+
+<div class="howitworks" style="margin-top:20px;">
+  <h2>How we work: review everything</h2>
+  <ol>
+    <li>AI makes mistakes, including Claude. It helps, but it doesn&rsquo;t replace our review.</li>
+    <li>It&rsquo;s our job to check every page, number and claim before anything goes live.</li>
+    <li>Any mistake that ships is our responsibility, so we revise everything together until the final product is right.</li>
+  </ol>
+</div>
+
+<div class="howitworks">
+  <h2>How this list works</h2>
+  <ol>
+    <li>Tell Claude about a correction in the conversation as you spot it &mdash; page, what's wrong, and what should happen instead.</li>
+    <li>Claude adds it here as a new numbered item and republishes this page, so it always reflects the current list.</li>
+    <li>When you're ready to send corrections to the web developer, ask Claude to compile the open items into a handoff document.</li>
+    <li>As the developer confirms fixes, tell Claude which items are done and they'll move to Resolved.</li>
+  </ol>
+</div>
+
+<footer>Legacy Housing &mdash; internal working document, not for external distribution</footer>
+</body>
+</html>
